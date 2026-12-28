@@ -1,6 +1,6 @@
 # Packaging plan
 
-**Status: proposed, waiting for Markus. Nothing has been built or tested.**
+**Status: approved by Markus on 28 December 2026. Storage (section 4) is still open. Nothing has been built or tested.**
 Versions checked on 28 December 2026.
 
 ## In short
@@ -43,8 +43,8 @@ Also needed for building only: glaze 7.2.0 (the version Hyprland 0.57.2 asks for
 | hyprsunset | 0.4.0 | proposed |
 | hyprtoolkit | 0.9.0 | needed by the next two |
 | hyprpolkitagent | 0.2.0 | proposed |
-| hyprland-guiutils | 0.2.2 | not in the list; Hyprland's own small dialog windows (suggested) |
-| hyprpaper | 0.8.5 | **open**: left out until you decide |
+| hyprland-guiutils | 0.2.2 | Hyprland's own small dialog windows (decided: include) |
+| hyprpaper | 0.8.5 | left out (decided) |
 
 ## 2. Recipes
 - One RPM recipe (`.spec`) per package, written here from each project's own build instructions.
@@ -60,7 +60,7 @@ Also needed for building only: glaze 7.2.0 (the version Hyprland 0.57.2 asks for
 
 ## 4. Where finished packages are stored
 **Recommended: GitHub's container store (`ghcr.io`).** Each set is one small container image holding the RPM files and their index.
-- Name: `ghcr.io/markus-peter/avola-packages:f45-YYYYMMDD.N`. A number is never reused.
+- Name: `ghcr.io/markus-peter/avola-starhaven:f45-YYYYMMDD.N`. A number is never reused.
 - Every set has a fingerprint (digest). The image build asks for that exact fingerprint.
 - Old sets are not deleted.
 - Markus switches the package to "public" once, after the first publish.
@@ -84,12 +84,12 @@ This is a proposal for the Image agent; its repository is not changed by this pl
 
 | Question | Recommendation | Your answer and remarks |
 |---|---|---|
-| Is this plan approved? | yes | |
-| Storage: `ghcr.io` or Releases? | `ghcr.io` | |
-| Own recipes instead of copying? | own | |
-| May I add a workflow file (`.github/workflows/`) for stage 1? | yes, only for building and publishing packages | |
-| hyprpaper (background)? | leave out; the Avola shell draws it | |
-| hyprland-guiutils? | include | |
+| Is this plan approved? | yes | yes |
+| Storage: `ghcr.io` or Releases? | `ghcr.io` | open: asked for an explanation |
+| Own recipes instead of copying? | own | own |
+| May I add a workflow file (`.github/workflows/`) for stage 1? | yes, only for building and publishing packages | yes |
+| hyprpaper (background)? | leave out; the Avola shell draws it | as suggested: leave out |
+| hyprland-guiutils? | include | include |
 
 ## Not verified
 - No package was built. Version needs were read from the build files of the main projects; Fedora's build dependencies have not been installed, so something may still be missing.
