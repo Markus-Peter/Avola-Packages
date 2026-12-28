@@ -1,0 +1,93 @@
+name: Build package set
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+env:
+  FEDORA: registry.fedoraproject.org/fedora:45
+  IMAGE: ghcr.io/markus-peter/avola-starhaven
+
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 180
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Build the set
+        run: docker run --rm -v "$PWD:/work" -w /work "$FEDORA" ./build.sh
+
+      - name: Install it in a clean container
+        run: docker run --rm -v "$PWD/out:/set:ro" -v "$PWD/check.sh:/check.sh:ro" "$FEDORA" /check.sh
+
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: set
+          path: out/
+          if-no-files-found: error
+
+  publish:
+    needs: build
+    # Only from main. Pull requests build and check, nothing more.
+    if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: read
+      packages: write
+      id-token: write
+      attestations: write
+    # One publish at a time, so two runs cannot take the same number.
+    concurrency:
+      group: publish-set
+      cancel-in-progress: false
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: set
+          path: out
+
+      - name: Sign in to ghcr.io
+        env:
+          TOKEN: ${{ github.token }}
+        run: echo "$TOKEN" | docker login ghcr.io -u "$GITHUB_ACTOR" --password-stdin
+
+      - name: Publish under the next free number
+        id: push
+        run: |
+          day=$(date -u +%Y%m%d)
+          n=1
+          # A number is never reused. Stop if the registry gives an unclear answer.
+          while true; do
+            tag=f45-$day.$n
+            if answer=$(docker manifest inspect "$IMAGE:$tag" 2>&1); then
+              n=$((n + 1))
+              continue
+            fi
+            grep -qiE 'manifest unknown|no such manifest|not found' <<<"$answer" && break
+            echo "$answer" >&2
+            exit 1
+          done
+          docker build -f Containerfile -t "$IMAGE:$tag" out
+          docker push "$IMAGE:$tag"
+          ref=$(docker inspect --format '{{index .RepoDigests 0}}' "$IMAGE:$tag")
+          echo "digest=${ref#*@}" >> "$GITHUB_OUTPUT"
+          echo "Published $IMAGE:$tag as ${ref#*@}" >> "$GITHUB_STEP_SUMMARY"
+
+      - uses: actions/attest@1e69f48acb82d1966a394da916b4c1698aa569d6 # v4.2.2
+        with:
+          subject-name: ${{ env.IMAGE }}
+          subject-digest: ${{ steps.push.outputs.digest }}
+          push-to-registry: true
+          create-storage-record: false

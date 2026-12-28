@@ -1,0 +1,54 @@
+# Every version, source address and SHA-256 checksum of the set.
+# The order is the build order: each package may use the ones above it.
+# MISSING-CHECKSUM stops the build until the real value is filled in.
+# glaze is not a package: it is compiled into Hyprland.
+
+[glaze]
+version = "7.2.0"
+url = "https://github.com/stephenberry/glaze/archive/v7.2.0/glaze-7.2.0.tar.gz"
+sha256 = "MISSING-CHECKSUM"
+
+[hyprwayland-scanner]
+version = "0.4.6"
+url = "https://github.com/hyprwm/hyprwayland-scanner/archive/v0.4.6/hyprwayland-scanner-0.4.6.tar.gz"
+sha256 = "MISSING-CHECKSUM"
+
+[hyprutils]
+version = "0.14.5"
+url = "https://github.com/hyprwm/hyprutils/archive/v0.14.5/hyprutils-0.14.5.tar.gz"
+sha256 = "MISSING-CHECKSUM"
+
+[hyprland-protocols]
+version = "0.8.0"
+url = "https://github.com/hyprwm/hyprland-protocols/archive/v0.8.0/hyprland-protocols-0.8.0.tar.gz"
+sha256 = "MISSING-CHECKSUM"
+
+[hyprlang]
+version = "0.6.8"
+url = "https://github.com/hyprwm/hyprlang/archive/v0.6.8/hyprlang-0.6.8.tar.gz"
+sha256 = "MISSING-CHECKSUM"
+
+[hyprgraphics]
+version = "0.9.0"
+url = "https://github.com/hyprwm/hyprgraphics/archive/v0.9.0/hyprgraphics-0.9.0.tar.gz"
+sha256 = "MISSING-CHECKSUM"
+
+[hyprcursor]
+version = "0.1.14"
+url = "https://github.com/hyprwm/hyprcursor/archive/v0.1.14/hyprcursor-0.1.14.tar.gz"
+sha256 = "MISSING-CHECKSUM"
+
+[aquamarine]
+version = "0.16.0"
+url = "https://github.com/hyprwm/aquamarine/archive/v0.16.0/aquamarine-0.16.0.tar.gz"
+sha256 = "MISSING-CHECKSUM"
+
+[hyprwire]
+version = "0.3.1"
+url = "https://github.com/hyprwm/hyprwire/archive/v0.3.1/hyprwire-0.3.1.tar.gz"
+sha256 = "MISSING-CHECKSUM"
+
+[hyprland]
+version = "0.57.2"
+url = "https://github.com/hyprwm/Hyprland/releases/download/v0.57.2/source-v0.57.2.tar.gz"
+sha256 = "34dbec0738ab88c8228caf89385662688ab1601ea58fbe5c60a6b6ab383db46d"
