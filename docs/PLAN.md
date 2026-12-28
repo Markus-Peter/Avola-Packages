@@ -1,6 +1,6 @@
 # Packaging plan
 
-**Status: approved by Markus on 28 December 2026. Storage (section 4) is still open. Nothing has been built or tested.**
+**Status: approved by Markus on 28 December 2026. Storage: `ghcr.io`. Nothing has been built or tested.**
 Versions checked on 28 December 2026.
 
 ## In short
@@ -85,7 +85,7 @@ This is a proposal for the Image agent; its repository is not changed by this pl
 | Question | Recommendation | Your answer and remarks |
 |---|---|---|
 | Is this plan approved? | yes | yes |
-| Storage: `ghcr.io` or Releases? | `ghcr.io` | open: asked for an explanation |
+| Storage: `ghcr.io` or Releases? | `ghcr.io` | `ghcr.io` |
 | Own recipes instead of copying? | own | own |
 | May I add a workflow file (`.github/workflows/`) for stage 1? | yes, only for building and publishing packages | yes |
 | hyprpaper (background)? | leave out; the Avola shell draws it | as suggested: leave out |
