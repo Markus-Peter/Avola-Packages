@@ -1,52 +1,52 @@
 # Every version, source address and SHA-256 checksum of the set.
 # The order is the build order: each package may use the ones above it.
-# MISSING-CHECKSUM stops the build until the real value is filled in.
+# Checksums of GitHub tag archives were taken from the first CI download (28 December 2026).
 # glaze is not a package: it is compiled into Hyprland.
 
 [glaze]
 version = "7.2.0"
 url = "https://github.com/stephenberry/glaze/archive/v7.2.0/glaze-7.2.0.tar.gz"
-sha256 = "MISSING-CHECKSUM"
+sha256 = "17dba19ae63ae48f94994f00d49d5cb3c8f1306db1046c534c4828662490b7d4"
 
 [hyprwayland-scanner]
 version = "0.4.6"
 url = "https://github.com/hyprwm/hyprwayland-scanner/archive/v0.4.6/hyprwayland-scanner-0.4.6.tar.gz"
-sha256 = "MISSING-CHECKSUM"
+sha256 = "05f55fd1a20d8ca81b5030980fdb7c87147749230145bdb3745af2741d617f5c"
 
 [hyprutils]
 version = "0.14.5"
 url = "https://github.com/hyprwm/hyprutils/archive/v0.14.5/hyprutils-0.14.5.tar.gz"
-sha256 = "MISSING-CHECKSUM"
+sha256 = "99003c2402a7be3a1bc0895e2b19cd9d177a5d995e42f649343245a4c49373cb"
 
 [hyprland-protocols]
 version = "0.8.0"
 url = "https://github.com/hyprwm/hyprland-protocols/archive/v0.8.0/hyprland-protocols-0.8.0.tar.gz"
-sha256 = "MISSING-CHECKSUM"
+sha256 = "e41ab206d89259fdf2059fdc523c39133e23ed9efa8b0ef0de9aeed61be96e72"
 
 [hyprlang]
 version = "0.6.8"
 url = "https://github.com/hyprwm/hyprlang/archive/v0.6.8/hyprlang-0.6.8.tar.gz"
-sha256 = "MISSING-CHECKSUM"
+sha256 = "d10a0778b646e04d83e8b90cc0f764fb96958c01a15c3c0678d95a40fc647ed5"
 
 [hyprgraphics]
 version = "0.9.0"
 url = "https://github.com/hyprwm/hyprgraphics/archive/v0.9.0/hyprgraphics-0.9.0.tar.gz"
-sha256 = "MISSING-CHECKSUM"
+sha256 = "3767a6679f36b4c2ae5dacf42cf1f4d0cf9ba43752990ea15729461d141b9641"
 
 [hyprcursor]
 version = "0.1.14"
 url = "https://github.com/hyprwm/hyprcursor/archive/v0.1.14/hyprcursor-0.1.14.tar.gz"
-sha256 = "MISSING-CHECKSUM"
+sha256 = "f835995a1225ab169723d5e4e7510e31231dbb3048c4da6de6f6a51794e4cb38"
 
 [aquamarine]
 version = "0.16.0"
 url = "https://github.com/hyprwm/aquamarine/archive/v0.16.0/aquamarine-0.16.0.tar.gz"
-sha256 = "MISSING-CHECKSUM"
+sha256 = "42339c3096c9de6582c0d71bc86b7e63334a3faf6a2b917d385ad093caf66c3c"
 
 [hyprwire]
 version = "0.3.1"
 url = "https://github.com/hyprwm/hyprwire/archive/v0.3.1/hyprwire-0.3.1.tar.gz"
-sha256 = "MISSING-CHECKSUM"
+sha256 = "92a673d40ae6a7d66fbcd0a34ec071e026e17eaeeb0040c3375e4b2a80dba737"
 
 [hyprland]
 version = "0.57.2"
