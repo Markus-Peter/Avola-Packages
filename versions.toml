@@ -52,3 +52,14 @@ sha256 = "92a673d40ae6a7d66fbcd0a34ec071e026e17eaeeb0040c3375e4b2a80dba737"
 version = "0.57.2"
 url = "https://github.com/hyprwm/Hyprland/releases/download/v0.57.2/source-v0.57.2.tar.gz"
 sha256 = "34dbec0738ab88c8228caf89385662688ab1601ea58fbe5c60a6b6ab383db46d"
+
+# The version is the Hyprland version it is built for; the commit is in the address.
+[hyprbars]
+version = "0.57.2"
+url = "https://github.com/hyprwm/hyprland-plugins/archive/2e03a09a92ba8b0adcd2840a69d84ffc2174b886.tar.gz"
+sha256 = "MISSING-CHECKSUM"
+
+[quickshell]
+version = "0.3.2"
+url = "https://github.com/quickshell-mirror/quickshell/archive/v0.3.2/quickshell-0.3.2.tar.gz"
+sha256 = "MISSING-CHECKSUM"
