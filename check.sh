@@ -45,6 +45,7 @@ done < <(rpm -ql "${runtime[@]}")
 [[ $missing == 0 ]] || exit 1
 
 Hyprland --version
+quickshell --version
 
 dnf -y install "${all[@]}"
 from_set "${all[@]}"
