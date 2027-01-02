@@ -1,6 +1,6 @@
 Name:           hyprland
 Version:        %{ver}
-Release:        1.avola%{?dist}
+Release:        2.avola%{?dist}
 Summary:        Dynamic tiling Wayland compositor
 # glaze (MIT) is compiled in.
 License:        BSD-3-Clause AND MIT
@@ -8,6 +8,9 @@ URL:            https://github.com/hyprwm/Hyprland
 # The release archive, which includes the version information.
 Source0:        %{name}-%{version}.tar.gz
 Source1:        glaze-%{glaze_ver}.tar.gz
+# The minimize button inside a program: Hyprland gets the request and drops it.
+# If this no longer fits a new version, leave it out: only that button stops working.
+Patch0:         hyprland-minimize-button.patch
 
 # Upstream turns link-time optimisation off, because it breaks plugins.
 %global _lto_cflags %{nil}
@@ -76,7 +79,7 @@ Requires:       pkgconfig(pixman-1)
 Headers needed to build Hyprland plugins.
 
 %prep
-%autosetup -n hyprland-source -a1
+%autosetup -n hyprland-source -a1 -p1
 cp glaze-%{glaze_ver}/LICENSE LICENSE.glaze
 
 %build
