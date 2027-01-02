@@ -33,6 +33,9 @@ while read -r name version url sha256; do
 done <<<"$list"
 [[ $bad == 0 ]] || exit 1
 
+# Our own small changes to the sources.
+cp patches/*.patch "$src/"
+
 glaze_ver=$(grep '^glaze ' <<<"$list" | cut -d' ' -f2)
 
 # The packages built so far rank above Fedora's.

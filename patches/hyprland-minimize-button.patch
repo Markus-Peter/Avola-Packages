@@ -1,0 +1,24 @@
+--- a/src/desktop/view/window/Window.cpp
++++ b/src/desktop/view/window/Window.cpp
+@@ -852,6 +852,10 @@
+         .fullscreenMonitor = request.fullscreenMonitor,
+         .origin            = SClientFullscreenRequest::ORIGIN_BACKEND,
+     });
++
++    // Avola: pass the program's own minimize button on, as ForeignToplevelWlr does. The config decides.
++    if (request.minimized.has_value() && m_isMapped)
++        Event::bus()->m_events.window.minimize.emit(m_self.lock(), request.minimized.value());
+ }
+ 
+ void CWindow::requestClientFullscreen(const SClientFullscreenRequest& request) {
+--- a/src/protocols/XDGShell.cpp
++++ b/src/protocols/XDGShell.cpp
+@@ -173,6 +173,8 @@
+         *p     = XDG_TOPLEVEL_WM_CAPABILITIES_FULLSCREEN;
+         p      = sc<uint32_t*>(wl_array_add(&arr, sizeof(uint32_t)));
+         *p     = XDG_TOPLEVEL_WM_CAPABILITIES_MAXIMIZE;
++        p      = sc<uint32_t*>(wl_array_add(&arr, sizeof(uint32_t)));
++        *p     = XDG_TOPLEVEL_WM_CAPABILITIES_MINIMIZE;
+         m_resource->sendWmCapabilities(&arr);
+         wl_array_release(&arr);
+     }
